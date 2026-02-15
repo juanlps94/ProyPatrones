@@ -16,4 +16,11 @@ public class CasoDAO {
     public List<CasoInvestigacion> obtenerTodos() {
         return listaCasos;
     }
+
+    public List<CasoInvestigacion> obtenerPorInvestigador(String investigador) {
+    return listaCasos.stream()
+            .filter(c -> c.getInvestigador().equals(investigador))
+            .toList();
+}
+
 }

@@ -25,30 +25,25 @@ public class MainView extends JFrame {
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(0, 1, 10, 10));
         panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
         JButton btnRegistrar = new JButton("Registrar Caso");
-        panel.add(btnRegistrar);
-
         btnRegistrar.addActionListener(e -> new RegistrarCasoAdminView().setVisible(true));
-        JButton btnAsignar = new JButton("Asignar/Reasignar Casos");
-        panel.add(btnAsignar);
 
+        JButton btnAsignar = new JButton("Asignar/Reasignar Casos");
         btnAsignar.addActionListener(e -> new AsignarCasoAdminView().setVisible(true));
 
         JButton btnReportes = new JButton("Reportes");
-        panel.add(btnReportes);
         btnReportes.addActionListener(e -> new ReportesAdminView().setVisible(true));
 
-         JButton btnMantenimiento = new JButton("Mantenimiento");
-        panel.add(btnMantenimiento);
+        JButton btnMantenimiento = new JButton("Mantenimiento");
         btnMantenimiento.addActionListener(e -> new MantenimientoAdminView().setVisible(true));
 
         JButton btnAlarmas = new JButton("Alarmas");
-        panel.add(btnAlarmas);
         btnAlarmas.addActionListener(e -> new AlarmasView().setVisible(true));
-
 
         if (usuario.getRol().equals("ADMIN")) {
 
+            panel.add(btnAlarmas);
             panel.add(btnRegistrar);
             panel.add(btnAsignar);
             panel.add(btnReportes);
