@@ -1,8 +1,7 @@
 package com.proyecto.controlador;
 
-
 import com.proyecto.dao.CasoDAO;
-import com.proyecto.modelo.CasoInvestigacion;
+import com.proyecto.modelo.Caso;
 
 import java.util.List;
 
@@ -14,11 +13,11 @@ public class AsignacionController {
         casoDAO = new CasoDAO();
     }
 
-    public List<CasoInvestigacion> obtenerCasos() {
-        return casoDAO.obtenerTodos();
+    public void asignar(int casoId, int usuarioId) {
+        casoDAO.asignarCaso(casoId, usuarioId);
     }
 
-    public void reasignarCaso(CasoInvestigacion caso, String nuevoInvestigador) {
-        caso.reasignarInvestigador(nuevoInvestigador);
+    public List<Caso> obtenerCasos() {
+        return casoDAO.listarCasos();
     }
 }

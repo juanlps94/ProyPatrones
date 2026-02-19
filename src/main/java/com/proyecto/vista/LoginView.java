@@ -28,8 +28,8 @@ public class LoginView extends JFrame {
 
     private void initComponentes() {
 
-        JPanel panel = new JPanel(new GridLayout(3,2,10,10));
-        panel.setBorder(BorderFactory.createEmptyBorder(20,20,20,20));
+        JPanel panel = new JPanel(new GridLayout(3, 2, 10, 10));
+        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
         panel.add(new JLabel("Usuario:"));
         txtUsuario = new JTextField();
@@ -50,22 +50,19 @@ public class LoginView extends JFrame {
 
     private void autenticar() {
 
-        String usuario = txtUsuario.getText();
-        String password = new String(txtPassword.getPassword());
+    String username = txtUsuario.getText();
+    String password = new String(txtPassword.getPassword());
 
-        Usuario user = controller.login(usuario, password);
+    LoginController controller = new LoginController();
+    Usuario usuario = controller.login(username, password);
 
-        if(user != null) {
-            JOptionPane.showMessageDialog(this, "Bienvenido " + user.getRol());
-
-            this.dispose();
-            new MainView(user).setVisible(true);
-
-        } else {
-            JOptionPane.showMessageDialog(this, 
-                "Credenciales incorrectas",
-                "Error",
-                JOptionPane.ERROR_MESSAGE);
-        }
+    if (usuario != null) {
+        JOptionPane.showMessageDialog(this, "Login exitoso");
+        new MainView(usuario).setVisible(true);
+        this.dispose();
+    } else {
+        JOptionPane.showMessageDialog(this, "Credenciales incorrectas");
     }
+}
+
 }

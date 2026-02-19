@@ -1,7 +1,10 @@
 package com.proyecto.vista;
 
 import com.proyecto.controlador.AsignacionController;
-import com.proyecto.modelo.CasoInvestigacion;
+import com.proyecto.dao.CasoDAO;
+import com.proyecto.dao.UsuarioDAO;
+import com.proyecto.modelo.Caso;
+import com.proyecto.modelo.Usuario;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -11,16 +14,21 @@ import java.util.List;
 public class AsignarCasoAdminView extends JFrame {
 
     private JTable tablaCasos;
-    private JComboBox<String> cbInvestigadores;
+    private JComboBox<Usuario> cbInvestigadores;
     private JButton btnReasignar;
     private DefaultTableModel modeloTabla;
 
     private AsignacionController controller;
-    private List<CasoInvestigacion> listaCasos;
+    private CasoDAO casoDAO;
+    private UsuarioDAO usuarioDAO;
+
+    private List<Caso> listaCasos;
 
     public AsignarCasoAdminView() {
 
         controller = new AsignacionController();
+        casoDAO = new CasoDAO();
+        usuarioDAO = new UsuarioDAO();
 
         setTitle("Asignar / Reasignar Casos - ADMIN");
         setSize(700, 500);
@@ -28,6 +36,7 @@ public class AsignarCasoAdminView extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
         initComponentes();
+        cargarInvestigadores();
         cargarCasos();
     }
 
@@ -35,26 +44,20 @@ public class AsignarCasoAdminView extends JFrame {
 
         setLayout(new BorderLayout());
 
-        // Tabla
         modeloTabla = new DefaultTableModel(
-                new String[]{"Expediente", "Investigador", "Estado"}, 0
+                new String[]{"ID", "Título", "Estado"}, 0
         );
 
         tablaCasos = new JTable(modeloTabla);
         add(new JScrollPane(tablaCasos), BorderLayout.CENTER);
 
-        // Panel inferior
         JPanel panelInferior = new JPanel();
 
-        cbInvestigadores = new JComboBox<>(new String[]{
-                "Investigador1",
-                "Investigador2",
-                "Investigador3"
-        });
+        cbInvestigadores = new JComboBox<>();
 
-        btnReasignar = new JButton("Reasignar");
+        btnReasignar = new JButton("Asignar / Reasignar");
 
-        panelInferior.add(new JLabel("Nuevo Investigador:"));
+        panelInferior.add(new JLabel("Investigador:"));
         panelInferior.add(cbInvestigadores);
         panelInferior.add(btnReasignar);
 
@@ -63,17 +66,29 @@ public class AsignarCasoAdminView extends JFrame {
         btnReasignar.addActionListener(e -> reasignar());
     }
 
+    private void cargarInvestigadores() {
+
+        List<Usuario> investigadores =
+                usuarioDAO.listarUsuariosInvestigadores();
+
+        cbInvestigadores.removeAllItems();
+
+        for (Usuario u : investigadores) {
+            cbInvestigadores.addItem(u);
+        }
+    }
+
     private void cargarCasos() {
 
         modeloTabla.setRowCount(0);
 
-        listaCasos = controller.obtenerCasos();
+        listaCasos = casoDAO.listarCasos();
 
-        for (CasoInvestigacion caso : listaCasos) {
+        for (Caso caso : listaCasos) {
             modeloTabla.addRow(new Object[]{
-                    caso.getNroExpediente(),
-                    caso.getInvestigador(),
-                    caso.getEstadoNombre()
+                    caso.getId(),
+                    caso.getTitulo(),
+                    caso.getEstado()
             });
         }
     }
@@ -90,17 +105,26 @@ public class AsignarCasoAdminView extends JFrame {
             return;
         }
 
-        CasoInvestigacion caso = listaCasos.get(filaSeleccionada);
+        Caso caso = listaCasos.get(filaSeleccionada);
+        Usuario investigadorSeleccionado =
+                (Usuario) cbInvestigadores.getSelectedItem();
 
-        String nuevoInvestigador =
-                (String) cbInvestigadores.getSelectedItem();
+        if (investigadorSeleccionado == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Seleccione un investigador",
+                    "Advertencia",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
 
-        controller.reasignarCaso(caso, nuevoInvestigador);
+        controller.asignar(
+                caso.getId(),
+                investigadorSeleccionado.getId()
+        );
 
         JOptionPane.showMessageDialog(this,
-                "Caso reasignado correctamente");
+                "Caso asignado correctamente");
 
         cargarCasos();
     }
 }
-    

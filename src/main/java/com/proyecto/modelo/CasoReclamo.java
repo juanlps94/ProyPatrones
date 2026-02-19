@@ -1,5 +1,17 @@
 package com.proyecto.modelo;
 
+public class CasoReclamo extends Caso {
 
-public class CasoReclamo extends CasoInvestigacion {
+    private static int id;
+    private String tipo;
+
+    public CasoReclamo(String titulo, String descripcion) {
+        super(id, titulo, descripcion, descripcion, descripcion, id);
+        this.tipo = "RECLAMO";
+    }
+
+    @Override
+    public String getTipo() {
+        return "RECLAMO";
+    }
 }

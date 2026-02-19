@@ -1,20 +1,40 @@
 package com.proyecto.dao;
 
 import com.proyecto.modelo.Usuario;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class UsuarioDAO {
 
-    // Simulación de usuarios en memoria
-    public Usuario autenticar(String username, String password) {
+    public List<Usuario> listarUsuariosInvestigadores() {
 
-        if(username.equals("admin") && password.equals("123")) {
-            return new Usuario("admin", "123", "ADMIN");
+        List<Usuario> lista = new ArrayList<>();
+        String sql = "SELECT * FROM usuario WHERE rol = 'INVESTIGADOR'";
+
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                lista.add(new Usuario(
+                        rs.getInt("id"),
+                        rs.getString("nombre"),
+                        rs.getString("username"),
+                        rs.getString("password"),
+                        rs.getString("rol")
+                ));
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
         }
 
-        if(username.equals("investigador") && password.equals("123")) {
-            return new Usuario("investigador", "123", "INVESTIGADOR");
-        }
+        return lista;
+    }
 
-        return null;
+    public void crearUsuario(String nombre, String username, String password, String string) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'crearUsuario'");
     }
 }

@@ -1,32 +1,39 @@
 package com.proyecto.controlador;
 
+import com.proyecto.dao.CasoDAO;
+import com.proyecto.modelo.Caso;
 import com.proyecto.modelo.CasoFactory;
 import com.proyecto.modelo.CasoInvestigacion;
 
-import java.time.LocalDate;
+import java.util.List;
 
 public class CasoController {
 
-    public CasoInvestigacion registrarCaso(
-            String tipo,
-            String expediente,
-            String investigador,
-            String tipoIrregularidad,
-            String subtipo,
-            String descripcion
-    ) {
+    private CasoDAO casoDAO;
 
-        CasoInvestigacion caso = CasoFactory.crearCaso(tipo);
+    public CasoController() {
+        casoDAO = new CasoDAO();
+    }
 
-        caso.setNroExpediente(expediente);
-        caso.setInvestigador(investigador);
-        caso.setFechaInicio(LocalDate.now());
-        caso.setTipoIrregularidad(tipoIrregularidad);
-        caso.setSubtipoIrregularidad(subtipo);
-        caso.setDescripcion(descripcion);
+    // Crear caso usando Factory
+    public void crearCaso(String tipo, String titulo, String descripcion) {
 
-        // Aquí luego irá el DAO.save()
+        Caso caso = CasoFactory.crearCaso(tipo, titulo, descripcion);
 
-        return caso;
+        casoDAO.guardarCaso(caso);
+    }
+
+    public List<Caso> obtenerCasos() {
+        return casoDAO.listarCasos();
+    }
+
+    public List<Caso> obtenerCasosSinAsignar() {
+        return casoDAO.listarCasos();
+    }
+
+    public CasoInvestigacion registrarCaso(String selectedItem, String text, String selectedItem2, String text2,
+            String text3, String text4) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'registrarCaso'");
     }
 }

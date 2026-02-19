@@ -2,22 +2,21 @@ package com.proyecto.modelo;
 
 public class CasoFactory {
 
-    public static CasoInvestigacion crearCaso(String tipo) {
+    public static Caso crearCaso(String tipo, String titulo, String descripcion) {
 
-        switch (tipo) {
-            case "Gestión":
-                return new CasoGestion();
+        switch (tipo.toUpperCase()) {
 
-            case "Reclamo":
-                return new CasoReclamo();
+            case "GESTION":
+                return new CasoGestion(titulo, descripcion);
 
-            case "Caso":
-                return new CasoFraude();
+            case "FRAUDE":
+                return new CasoFraude(titulo, descripcion);
+
+            case "RECLAMO":
+                return new CasoReclamo(titulo, descripcion);
 
             default:
-                throw new IllegalArgumentException("Tipo no válido");
+                throw new IllegalArgumentException("Tipo de caso inválido");
         }
     }
-
-    
 }

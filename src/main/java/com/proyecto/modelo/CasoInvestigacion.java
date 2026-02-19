@@ -14,10 +14,16 @@ public abstract class CasoInvestigacion {
     protected String empresa;
     protected int cantidadRelacionados;
     protected java.time.LocalDateTime ultimaActualizacion;
+    private int id;
+    private String titulo;
+    private int investigadorId;
 
-    public CasoInvestigacion() {
-        this.ultimaActualizacion = java.time.LocalDateTime.now();
-        this.estado = new EstadoAsignado(); // Cuando lo crea el admin
+    public CasoInvestigacion(int id, String titulo, String descripcion, String estado, int investigadorId) {
+        this.id = id;
+        this.titulo = titulo;
+        this.descripcion = descripcion;
+        this.estado = EstadoCaso.valueOf(estado);
+        this.investigadorId = investigadorId;
     }
 
     public void setNroExpediente(String nroExpediente) {
